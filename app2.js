@@ -37,9 +37,9 @@ http.createServer(async function (req, res) {
 
             var query = {};
             if (searchType == "ticker") {
-                query = { ticker: userInput.toUpperCase() };
+                query = { ticker: userInput };
             } else {
-                query = { name: { $regex: userInput, $options: 'i' } };
+                query = { name: userInput };
             }
 
             var results = await collection.find(query).toArray();
